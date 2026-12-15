@@ -12,16 +12,23 @@ Recall gộp v1 = `83,4% (5683/6816)`, v2 = `79,8% (5438/6816)`. Chênh lệch =
 
 | Nguyên nhân | Số episode trong mẫu v2 | Số đã phân loại dùng làm mẫu số |
 | --- | --- | --- |
-| MDL | `[CHỜ HỢP NHẤT 40/40 · phần P3: 2]` | `[40]` |
-| LBL | `[CHỜ HỢP NHẤT 40/40 · phần P3: 2]` | `[40]` |
-| SNS | `[CHỜ HỢP NHẤT 40/40 · phần P3: 7]` | `[40]` |
-| PRC | `[CHỜ HỢP NHẤT 40/40 · phần P3: 3]` | `[40]` |
+| MDL | `20` (50,0%) | `40` |
+| LBL | `5` (12,5%) | `40` |
+| SNS | `11` (27,5%) | `40` |
+| PRC | `4` (10,0%) | `40` |
 
 **Giới hạn khi quy phần suy giảm recall:** Mẫu 40 episode được lấy ưu tiên theo loại lỗi cấu trúc (`id/cls/yaw/size` tối đa `24/40`) và các episode `miss/fp` dài `≥ 3` frame, nên phân bố nguyên nhân trong mẫu phản ánh cơ cấu lỗi trên v2 chứ không tỷ lệ tuyến tính với độ sụt recall gộp. Để quy phần suy giảm từ v1 sang v2, nhóm so trực tiếp trên cùng tập hộp nhãn giữa hai phiên bản: `210/245` (`85,7%`) hộp bị mất thêm đến từ **class 5** (`MDL`, v1 `441/522` so với v2 `231/522`), trong khi nhóm `< 8` điểm LiDAR (`SNS`: v1 `8,2% [73/888]` vs v2 `8,0% [71/888]`) và đoạn `f=22–30` của `sequence_03` (`PRC`: v1 `7,6% [9/118]` vs v2 `7,6% [9/118]`) kéo thấp recall của cả hai bản như nhau.
 
 ## Căn cứ sửa nhãn
 
-`[CHỜ CHỐT ket-qua/fixes.csv PHÚT 110 — tối đa 30 thao tác; ghi số thứ tự thao tác, lý do và phép đo LiDAR đã kiểm]`. Ngoài danh sách thao tác hợp lệ trong `fixes.csv`, các đoạn thiếu nhãn hoàn toàn trên xe có thật (`sequence_05` với trung vị `2952,5` điểm LiDAR và `sequence_01` với trung vị `312,5` điểm LiDAR; không có thao tác `add_label`) được khuyến nghị bổ sung trong đợt sửa nhãn tiếp theo. `[Điểm chất lượng nhãn khôi phục: chờ kết quả coach]`.
+Nhóm nộp đủ **30 thao tác** trong [ket-qua/fixes.csv](../../ket-qua/fixes.csv) (tag `fixes-d28`), tất cả đều dựa trên bằng chứng LiDAR và động học quỹ đạo bù chuyển động xe thu (`ego.json`):
+- **Dòng 1–9 (`delete_label`):** Xóa `9` track nhãn ma (`45` hộp `0–1` điểm LiDAR trong khi cùng cung góc `30°` ở frame đó có `117–430` điểm bình thường — ngoài vùng mù cảm biến): `seq01` (`1174, 1291, 1414`), `seq04` (`1201, 1347, 1365`), `seq05` (`1215, 1223, 1582`).
+- **Dòng 10–15 (`set_size`):** Khôi phục kích thước gốc (theo frame đầu chưa phình & độ trải cụm điểm LiDAR thực tế `3,7–4,2 × 1,5–1,8 m`) cho `6` track nhãn xe con bị phình bất thường lên `5,3–6,4 × 2,3–2,8 m`: `seq01` (`1111, 1294`), `seq04` (`1348, 1351`), `seq05` (`1305, 1420`).
+- **Dòng 16–18 (`set_class`):** Sửa về `cls = 1` cho `3` track xe con kích thước thực `4,19–4,44 × 1,69–1,80 × 1,40–1,58 m` bị gắn nhầm `cls 2`: `seq01` (`1116, 1196`), `seq05` (`1199`).
+- **Dòng 19–23 (`merge` / `split`):** Gộp track đứt `seq01: 1225 + 1233` (tiến trình mượt `f=18–21`), và tách/hoán trả ID cho cặp xe đổi làn tại `f=33` ở `seq05` (`L1423 ↔ L1427`: `split` tạo `30020`, `30021` rồi `merge` chéo đúng làn).
+- **Dòng 24–30 (`set_yaw`):** Sửa `7` frame nhãn bị lật hướng `180°` ngược hẳn hướng vận tốc quỹ đạo (`seq01 L1244` tại `f=23–27` về `1,58–1,63 rad`; `seq04 L1378` tại `f=46–47` về `1,51–1,58 rad`).
+
+Ngoài `30` thao tác trong `fixes.csv`, các đoạn thiếu nhãn hoàn toàn trên vật thật (`seq05 L1141` khuyết `f=7–11` với trung vị `2952,5` điểm và `seq01 L1163` khuyết `f=0–5` với trung vị `312,5` điểm; không có thao tác `add_label`) được khuyến nghị bổ sung trong đợt gán nhãn tiếp theo. Điểm chất lượng nhãn khôi phục sau khi coach chấm sẽ cập nhật bổ sung khi công bố cuối buổi.
 
 ## Phát hiện
 

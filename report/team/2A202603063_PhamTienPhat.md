@@ -7,8 +7,8 @@
 ## Việc đã thực hiện
 
 - **T1 (Khởi động & chốt mã nhóm):** Chốt mã nhóm `03043`, điền đầy đủ họ tên và MSSV 3 thành viên vào [TEAM.md](../../TEAM.md), chạy `python -m evalkit --sample 03043` tạo [ket-qua/sample40.json](../../ket-qua/sample40.json) (commit `abf3d68` trên nhánh `main`) và kiểm tra quyền đọc của coach trên repo.
-- **T4 (Phân loại mẫu & rà chéo):** Phân tích và gán nguyên nhân gốc kèm bằng chứng có số cho 14 episode được giao (`#27–#40` trong `ket-qua/sample40.json`), kết quả gồm `7 SNS`, `3 PRC`, `2 LBL`, `2 MDL` (lưu bản xuất riêng `triage_phat.json` và chuyển cho P2 hợp nhất vào `ket-qua/triage.json`). Thực hiện rà chéo 13 episode (`#1–#13`) của Long (`ket-qua/cross_review_long.md`), phát hiện các ca đổi/tách ID nhãn có thể đề xuất sửa trong `fixes.csv`.
-- **T5 & T6 (Điều phối mốc nộp, báo cáo & quyết định):** Chuẩn bị quy trình nộp một lần `ket-qua/fixes.csv` (tag `fixes-d28`), soạn báo cáo một trang [group_report.md](group_report.md), bảng quyết định [ket-qua/decision.md](../../ket-qua/decision.md), bộ 5 slide [ket-qua/present.pdf](../../ket-qua/present.pdf) và kiểm tra danh sách tệp trước tag `nop-d28`.
+- **T4 (Phân loại mẫu & rà chéo):** Phân tích và gán nguyên nhân gốc kèm bằng chứng có số cho 14 episode được giao (`#27–#40`: `7 SNS`, `3 PRC`, `2 LBL`, `2 MDL`), rà chéo 13 episode (`#1–#13`) của Long (`ket-qua/cross_review_long.md`), và hoàn thiện bản hợp nhất đủ 40/40 episode trong [ket-qua/triage.json](../../ket-qua/triage.json) (`20 MDL`, `11 SNS`, `5 LBL`, `4 PRC`).
+- **T5 & T6 (Sửa nhãn, báo cáo, quyết định & nộp bài):** Kiểm tra hợp lệ và nộp một lần `30` thao tác sửa nhãn có bằng chứng LiDAR trong [ket-qua/fixes.csv](../../ket-qua/fixes.csv) (tag `fixes-d28`); hoàn thiện [ket-qua/metrics_repro.md](../../ket-qua/metrics_repro.md), [ket-qua/slices.md](../../ket-qua/slices.md), báo cáo một trang [group_report.md](group_report.md), bảng quyết định [ket-qua/decision.md](../../ket-qua/decision.md), bộ 5 slide [ket-qua/present.pdf](../../ket-qua/present.pdf), và push tag cuối `nop-d28`.
 
 ## Kiểm chứng và điều đã học
 
