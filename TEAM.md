@@ -1,13 +1,13 @@
 # Thành viên và phân công · Day 28
 
-- Tên nhóm
-- Mã nhóm dùng cho evalkit và giao diện
+- Tên nhóm: LeVietLong-03043
+- Mã nhóm dùng cho evalkit và giao diện: 03043
 
 | Thành viên | MSSV | Mã vai |
 | --- | --- | --- |
-| [Long](phan-cong/Long.md) | | P1 |
-| [Quang](phan-cong/Quang.md) | | P2 |
-| [Phát](phan-cong/Phat.md) | | P3 |
+| [Lê Việt Long](phan-cong/Long.md) | 2A202603043 | P1 |
+| [Nguyễn Văn Quang](phan-cong/Quang.md) | 2A202603200 | P2 |
+| [Phạm Tiến Phát](phan-cong/Phat.md) | 2A202603063 | P3 |
 
 Hướng dẫn lab quy định nhóm 4–5 người. Phân công trên áp dụng khi coach chấp thuận nhóm 3 người.
 
