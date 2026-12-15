@@ -3,9 +3,41 @@
 - Tên nhóm
 - Mã nhóm dùng cho evalkit và giao diện
 
-| Họ và tên | MSSV | Vai trò | Phần việc |
-| --- | --- | --- | --- |
-| | | | |
+| Thành viên | MSSV | Mã vai |
+| --- | --- | --- |
+| [Long](phan-cong/Long.md) | | P1 |
+| [Quang](phan-cong/Quang.md) | | P2 |
+| [Phát](phan-cong/Phat.md) | | P3 |
+
+Hướng dẫn lab quy định nhóm 4–5 người. Phân công trên áp dụng khi coach chấp thuận nhóm 3 người.
+
+Nguồn dữ liệu chung là `student_pack.zip`. Cả nhóm dùng cùng mã nhóm và cùng thứ tự trong `ket-qua/sample40.json` để chia episode.
+
+## Long · Đánh giá và phân tích
+
+- Phút 10–30 · Kiểm tra cài đặt bằng `python check_setup.py` trước khi chạy evalkit. Tái lập chỉ số v1/v2 gộp và theo sequence, ghi tử số và mẫu số vào `ket-qua/metrics_repro.md`.
+- Phút 30–45 · Phân tích ít nhất 4 lát trong `ket-qua/slices.md`. Ghi a/b cho từng ô và xem xét vị trí trong sequence, khoảng đứt dữ liệu.
+- Phút 45–90 · Phân loại episode 1–13, rà chéo ít nhất 5 episode của Quang và gửi kết quả cho Quang trước phút 90.
+- Trước phút 110 · Hỗ trợ Quang kiểm bằng chứng LiDAR cho các đề xuất sửa nhãn. Bàn giao cho Phát kết quả recall có trọng số theo class của cả hai phiên bản và so sánh với recall thường.
+
+## Quang · Phân loại và sửa nhãn
+
+- Trước phút 45 · Tạo `ket-qua/sample40.json` theo mã nhóm và gửi cùng một mẫu cho Long và Phát.
+- Phút 45–90 · Phân loại episode 14–26, rà chéo ít nhất 5 episode của Phát. Hợp nhất `ket-qua/triage.json`, rà mục trùng và kiểm 40/40 episode đều có bằng chứng bằng số. Gửi `triage.json` và `sample40.json` qua kênh coach chỉ định ở phút 90.
+- Phút 90–110 · Chuẩn bị `ket-qua/fixes.csv` với tối đa 30 thao tác có bằng chứng LiDAR. Kiểm các thao tác theo thứ tự và bàn giao Phát để nộp một lần ở phút 110.
+
+## Phát · Báo cáo và điều phối
+
+- Phút 0–10 · Chốt mã nhóm, cập nhật `TEAM.md` và đưa mã cho Quang để tạo mẫu. Kiểm quyền đọc của coach trước phút 110.
+- Phút 45–90 · Phân loại episode 27–40, rà chéo ít nhất 5 episode của Long và gửi kết quả cho Quang trước phút 90.
+- Phút 110 · Nhận `fixes.csv` từ Quang và phụ trách nộp một lần bằng tag `fixes-d28`.
+- Phút 135 · Nộp báo cáo nhóm một trang tại `report/team/group_report.md`, quyết định Release / Hold / Rework kèm điều kiện tại `ket-qua/decision.md` và 5 slide tại `ket-qua/present.pdf`. Kiểm hồ sơ, tạo và push tag `nop-d28`, rồi push nhánh nộp.
+
+## Việc chung
+
+Mỗi thành viên hoàn thành báo cáo cá nhân trước phút 135, tham gia trình bày và chất vấn, gửi exit ticket ở phút 175–180 và nộp URL repo nhóm trên LMS.
+
+## Vai trò theo hướng dẫn gốc cho nhóm 4–5 người
 
 | Mã | Vai trò | Dẫn chặng | Việc chính |
 | --- | --- | --- | --- |
