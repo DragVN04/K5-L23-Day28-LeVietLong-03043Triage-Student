@@ -1,4 +1,4 @@
-# Tái lập số liệu — Nhóm <tên>
+ # Tái lập số liệu — Nhóm 03043
 
 Lệnh đã chạy (dán nguyên văn):
 
