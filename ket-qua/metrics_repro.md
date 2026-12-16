@@ -1,4 +1,4 @@
-# Tái lập số liệu — Nhóm 03043
+# Tái lập số liệu — Nhóm LeVietLong-03043
 
 Lệnh tái lập đã chạy
 
@@ -22,7 +22,7 @@ python -X utf8 -m evalkit --metrics all --json
 
 Recall = TP / số hộp nhãn. Precision = TP / số hộp dự đoán. IDSW đếm số lần ID dự đoán thay đổi so với lần khớp trước của cùng track nhãn. Frag cộng số đoạn khớp liên tiếp trừ 1 trên từng track nhãn có ít nhất một lần khớp.
 
-Từ v1 sang v2, recall giảm 3,59 điểm phần trăm và precision giảm 0,97 điểm phần trăm, tính từ các phân số gốc. IDSW tăng 45 lần và Frag tăng 18.
+Từ v1 sang v2, recall giảm 3,59 điểm phần trăm và precision giảm 0,97 điểm phần trăm, tính từ các phân số gốc. V2 khớp ít hơn 245 hộp nhãn. IDSW tăng 45 lần và Frag tăng 18.
 
 ## Theo sequence (v1)
 
@@ -63,6 +63,17 @@ python -X utf8 -m evalkit --metrics all --iou 0.5 --json
 | v2 | 78,6% (5359/6816) | 94,5% (5359/5673) | 92 | 233 |
 
 Ở ngưỡng 0,5, recall v2 vẫn thấp hơn v1 khoảng 3,51 điểm phần trăm và IDSW vẫn tăng, từ 48 lên 92.
+
+## Kiểm tra cách đếm IDSW
+
+```powershell
+python -X utf8 -m evalkit --metrics all --v1 --consecutive-idsw --json
+python -X utf8 -m evalkit --metrics all --consecutive-idsw --json
+```
+
+Khi chỉ đếm đổi ID giữa hai frame liền kề, IDSW là 27 ở v1 và 51 ở v2. So với cách đếm mặc định, 22 lần đổi ID ở v1 và 43 ở v2 xảy ra giữa hai lần khớp cách nhau ít nhất một frame.
+
+Precision của `sequence_03` thấp nhất trong 5 sequence ở cả hai bản, lần lượt 86,4% và 85,1%. Bảng cắt lát có kết quả kiểm độ lệch frame cho sequence này.
 
 ## Recall có trọng số theo class · kết quả bàn giao cho Phát
 
